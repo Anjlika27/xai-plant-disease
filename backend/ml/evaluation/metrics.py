@@ -147,7 +147,7 @@ class FaithfulnessEvaluator:
             drops.append(baseline_conf - conf)
 
         x_points = [0.0] + list(self.pcts)
-        auc      = float(np.trapezoid(confs, x_points))
+        auc      = float(np.trapz(confs, x_points))
 
         return {
             "percentages":      x_points,

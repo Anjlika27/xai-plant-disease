@@ -193,11 +193,11 @@ def build_dataloaders(
     test_dataset  = _TransformDataset(base_dataset, get_val_transforms(image_size),   test_idx)
 
     train_loader = DataLoader(train_dataset, batch_size=batch_size,
-                              shuffle=True,  num_workers=num_workers, pin_memory=True)
+                              shuffle=True,  num_workers=num_workers, pin_memory=False)
     val_loader   = DataLoader(val_dataset,   batch_size=batch_size,
-                              shuffle=False, num_workers=num_workers, pin_memory=True)
+                              shuffle=False, num_workers=num_workers, pin_memory=False)
     test_loader  = DataLoader(test_dataset,  batch_size=batch_size,
-                              shuffle=False, num_workers=num_workers, pin_memory=True)
+                              shuffle=False, num_workers=num_workers, pin_memory=False)
 
     print(f"[Data] Train: {len(train_dataset)} | Val: {len(val_dataset)} | Test: {len(test_dataset)}")
     print(f"[Data] Classes: {base_dataset.num_classes}")

@@ -1,27 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
 
 :root {
-  --bg:          #0a0c0f;
-  --bg-card:     #111318;
-  --bg-elevated: #181c22;
-  --border:      #1e2530;
-  --border-light:#2a3040;
+  --bg:          #f0f4eb;
+  --bg-card:     #ffffff;
+  --bg-elevated: #e8f0e0;
+  --border:      #c2d9a8;
+  --border-light:#d4e8bc;
 
-  --text-primary:   #e8ecf2;
-  --text-secondary: #8b95a6;
-  --text-muted:     #4d5668;
+  --text-primary:   #1a2e0f;
+  --text-secondary: #4a6741;
+  --text-muted:     #7a9970;
 
-  --green:       #22d48a;
-  --green-dim:   #122e22;
-  --green-glow:  rgba(34,212,138,0.12);
+  --green:       #2d8a3e;
+  --green-dim:   #dff0d8;
+  --green-glow:  rgba(45,138,62,0.10);
 
-  --amber:       #f0a832;
-  --amber-dim:   #2e2010;
-  --blue:        #4d9ef5;
-  --blue-dim:    #0d1e38;
-  --coral:       #f06060;
-  --coral-dim:   #2e1010;
-  --purple:      #9b7ef5;
+  --amber:       #c8860a;
+  --amber-dim:   #fdf3dc;
+  --blue:        #2e7ea6;
+  --blue-dim:    #dceef7;
+  --coral:       #c0392b;
+  --coral-dim:   #fde8e6;
+  --purple:      #7b5ea7;
 
   --font-display: 'Syne', sans-serif;
   --font-body:    'Inter', sans-serif;
@@ -64,8 +64,8 @@ body {
 .sidebar {
   width: 220px;
   flex-shrink: 0;
-  background: var(--bg-card);
-  border-right: 1px solid var(--border);
+  background: #1a2e0f;
+  border-right: 1px solid #2d4a1a;
   display: flex;
   flex-direction: column;
   padding: 24px 12px;
@@ -76,7 +76,7 @@ body {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #eef3e8;
   padding: 8px 12px 20px;
   display: flex;
   align-items: center;
@@ -84,7 +84,7 @@ body {
   letter-spacing: -0.3px;
 }
 
-.sidebar-logo span { color: var(--green); }
+.sidebar-logo span { color: #5dd87a; }
 
 .sidebar-nav-item {
   display: flex;
@@ -92,7 +92,7 @@ body {
   gap: 10px;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
-  color: var(--text-secondary);
+  color: #a8c8a0;
   font-size: 13.5px;
   cursor: pointer;
   transition: all var(--transition);
@@ -104,13 +104,13 @@ body {
 }
 
 .sidebar-nav-item:hover {
-  background: var(--bg-elevated);
-  color: var(--text-primary);
+  background: rgba(255,255,255,0.08);
+  color: #eef3e8;
 }
 
 .sidebar-nav-item.active {
-  background: var(--green-dim);
-  color: var(--green);
+  background: #2d8a3e;
+  color: #ffffff;
 }
 
 .sidebar-section-label {
@@ -118,8 +118,17 @@ body {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #5a7a50;
   padding: 16px 12px 6px;
+}
+
+/* ── sidebar footer tag ──────────── */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  font-size: 11px;
+  color: #5a7a50;
+  border-top: 1px solid #2d4a1a;
 }
 
 /* ── Cards ───────────────────────── */
@@ -128,6 +137,7 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  box-shadow: 0 2px 8px rgba(45,138,62,0.07);
 }
 
 .card-sm {
@@ -135,6 +145,7 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
+  box-shadow: 0 1px 4px rgba(45,138,62,0.05);
 }
 
 /* ── Typography ──────────────────── */
@@ -174,6 +185,7 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(45,138,62,0.06);
 }
 
 .stat-label {
@@ -215,7 +227,7 @@ body {
 
 .btn-primary {
   background: var(--green);
-  color: #0a1a10;
+  color: #ffffff;
 }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -223,7 +235,7 @@ body {
 .btn-secondary {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border);
 }
 .btn-secondary:hover { border-color: var(--green); color: var(--green); }
 
@@ -236,7 +248,7 @@ body {
 
 /* ── Image upload zone ───────────── */
 .dropzone {
-  border: 2px dashed var(--border-light);
+  border: 2px dashed var(--border);
   border-radius: var(--radius-lg);
   padding: 48px 32px;
   text-align: center;
@@ -260,10 +272,9 @@ body {
   font-family: var(--font-mono);
 }
 
-.badge-gradcam { background: var(--amber-dim); color: var(--amber); }
-.badge-lime    { background: var(--blue-dim);  color: var(--blue);  }
-.badge-shap    { background: var(--coral-dim); color: var(--coral); }
-.badge-green   { background: var(--green-dim); color: var(--green); }
+.badge-gradcam { background: var(--amber-dim); color: var(--amber);  border: 1px solid #f0c878; }
+.badge-lime    { background: var(--blue-dim);  color: var(--blue);   border: 1px solid #a8d4ec; }
+.badge-green   { background: var(--green-dim); color: var(--green);  border: 1px solid #a3d48b; }
 
 /* ── Progress / confidence bars ─── */
 .confidence-bar {
@@ -319,13 +330,14 @@ body {
 .tab-btn.active {
   background: var(--bg-card);
   color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(45,138,62,0.10);
 }
 
 /* ── Loading spinner ─────────────── */
 .spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid var(--border-light);
+  border: 2px solid var(--border);
   border-top-color: var(--green);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -349,14 +361,14 @@ body {
 .mt-3   { margin-top: 12px; }
 .mt-4   { margin-top: 16px; }
 
-.text-green   { color: var(--green); }
-.text-amber   { color: var(--amber); }
-.text-blue    { color: var(--blue); }
-.text-coral   { color: var(--coral); }
-.text-muted   { color: var(--text-muted); }
+.text-green     { color: var(--green); }
+.text-amber     { color: var(--amber); }
+.text-blue      { color: var(--blue); }
+.text-coral     { color: var(--coral); }
+.text-muted     { color: var(--text-muted); }
 .text-secondary { color: var(--text-secondary); }
-.text-mono    { font-family: var(--font-mono); }
-.text-sm      { font-size: 12px; }
-.font-medium  { font-weight: 500; }
+.text-mono      { font-family: var(--font-mono); }
+.text-sm        { font-size: 12px; }
+.font-medium    { font-weight: 500; }
 
 .divider { height: 1px; background: var(--border); margin: 20px 0; }

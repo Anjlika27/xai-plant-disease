@@ -7,6 +7,7 @@ data:
   image_size: 224
   batch_size: 32
   num_workers: 0
+  pin_memory: false     # Add this line
   train_split: 0.70
   val_split: 0.15
   test_split: 0.15
@@ -20,7 +21,7 @@ data:
 model:
   architecture: "resnet18"
   pretrained: true
-  num_classes: 16       # PlantVillage has 15 classes
+  num_classes: 15       # PlantVillage has 15 classes
   dropout: 0.3
   freeze_layers: 6       # Freeze first N layers during initial training
 

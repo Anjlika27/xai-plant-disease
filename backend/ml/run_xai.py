@@ -213,61 +213,61 @@ def main():
     # ════════════════════════════════════════════════════════
     # EXPERIMENT 5 — SHAP Explanations + Faithfulness
     # ════════════════════════════════════════════════════════
-    print("\n" + "="*60)
-    print("EXPERIMENT 5 — SHAP Explanations")
-    print("="*60)
+    #print("\n" + "="*60)
+    #print("EXPERIMENT 5 — SHAP Explanations")
+    #print("="*60)
 
     # Build background samples
-    _, train_loader, _, _ = build_dataloaders(
-        data_root   = './data/PlantVillage',
-        batch_size  = 32,
-        num_workers = 0,
-    )
-    background = build_background_samples(train_loader, n=50, device=device)
+    #_, train_loader, _, _ = build_dataloaders(
+    #    data_root   = './data/PlantVillage',
+    #   batch_size  = 32,
+    #    num_workers = 0,
+    #)
+    #background = build_background_samples(train_loader, n=50, device=device)
 
-    shap_explainer = SHAPExplainer(model, background, device)
+    #shap_explainer = SHAPExplainer(model, background, device)
 
-    shap_results   = []
-    faith_shap_all = []
+    #shap_results   = []
+    #faith_shap_all = []
 
-    for r in gcam_results[:3]:
-        pil    = Image.open(r['path']).convert('RGB')
-        tensor = transform(pil).unsqueeze(0).to(device)
-        target = int(torch.argmax(model(tensor)).item())
+    #for r in gcam_results[:3]:
+        #pil    = Image.open(r['path']).convert('RGB')
+        #tensor = transform(pil).unsqueeze(0).to(device)
+        #target = int(torch.argmax(model(tensor)).item())
 
-        shap_r  = shap_explainer.explain(tensor, target_class=target)
-        shap_results.append(shap_r)
+        #shap_r  = shap_explainer.explain(tensor, target_class=target)
+        #shap_results.append(shap_r)
 
-        faith_r = faith_eval.evaluate(tensor, shap_r['pos_heatmap'], target)
-        faith_shap_all.append(faith_r)
+        #faith_r = faith_eval.evaluate(tensor, shap_r['pos_heatmap'], target)
+        #faith_shap_all.append(faith_r)
 
-        print(f"  {r['path'].parent.name[:30]}")
-        print(f"    Confidence: {shap_r['confidence']:.3f}")
-        print(f"    Time:       {shap_r['computation_time']:.1f}s")
-        print(f"    Faith AUC:  {faith_r['auc']:.4f}")
+        #print(f"  {r['path'].parent.name[:30]}")
+        #print(f"    Confidence: {shap_r['confidence']:.3f}")
+        #print(f"    Time:       {shap_r['computation_time']:.1f}s")
+        #print(f"    Faith AUC:  {faith_r['auc']:.4f}")
 
     # ── Plot SHAP explanations ─────────────────────────────
-    fig, axes = plt.subplots(2, 3, figsize=(10, 7))
-    fig.suptitle('SHAP Explanations', fontsize=14)
+    #fig, axes = plt.subplots(2, 3, figsize=(10, 7))
+    #fig.suptitle('SHAP Explanations', fontsize=14)
 
-    for i, (r, shap_r) in enumerate(zip(gcam_results[:3], shap_results)):
-        original = denormalize(
-            transform(Image.open(r['path']).convert('RGB')).unsqueeze(0)[0]
-        )
-        vis = SHAPExplainer.visualize(original, shap_r['pos_heatmap'], shap_r['neg_heatmap'])
-        axes[0, i].imshow(original)
-        axes[0, i].set_title(r['path'].parent.name[:20], fontsize=8)
-        axes[0, i].axis('off')
-        axes[1, i].imshow(vis)
-        axes[1, i].set_title(f"conf={shap_r['confidence']:.2f}", fontsize=8)
-        axes[1, i].axis('off')
+    #for i, (r, shap_r) in enumerate(zip(gcam_results[:3], shap_results)):
+        #original = denormalize(
+            #transform(Image.open(r['path']).convert('RGB')).unsqueeze(0)[0]
+        #)
+        #vis = SHAPExplainer.visualize(original, shap_r['pos_heatmap'], shap_r#['neg_heatmap'])
+        #axes[0, i].imshow(original)
+        #axes[0, i].set_title(r['path'].parent.name[:20], fontsize=8)
+        #axes[0, i].axis('off')
+        #axes[1, i].imshow(vis)
+        #axes[1, i].set_title(f"conf={shap_r['confidence']:.2f}", fontsize=8)
+        #axes[1, i].axis('off')
 
-    axes[0, 0].set_ylabel('Original', fontsize=10)
-    axes[1, 0].set_ylabel('SHAP', fontsize=10)
-    plt.tight_layout()
-    plt.savefig('outputs/shap/shap_grid.png', dpi=150, bbox_inches='tight')
-    plt.show()
-    print("  Saved → outputs/shap/shap_grid.png")
+    #axes[0, 0].set_ylabel('Original', fontsize=10)
+    #axes[1, 0].set_ylabel('SHAP', fontsize=10)
+    #plt.tight_layout()
+    #plt.savefig('outputs/shap/shap_grid.png', dpi=150, bbox_inches='tight')
+    #plt.show()
+    #print("  Saved → outputs/shap/shap_grid.png")
 
     # ════════════════════════════════════════════════════════
     # EXPERIMENT 6 — Full Comparison + Robustness
@@ -294,21 +294,21 @@ def main():
         res     = lime_explainer.explain(pil_img)
         return res['heatmap']
 
-    def explain_shap(t):
-        res = shap_explainer.explain(t)
-        return res['pos_heatmap']
+    #def explain_shap(t):
+        #res = shap_explainer.explain(t)
+        #return res['pos_heatmap']
 
     # Faithfulness for all 3 methods on same image
     methods = {
         'GradCAM': (explain_gradcam, gcam_results[0]['heatmap']),
         'LIME':    (explain_lime,    lime_results[0]['heatmap']),
-        'SHAP':    (explain_shap,    shap_results[0]['pos_heatmap']),
+        #'SHAP':    (explain_shap,    shap_results[0]['pos_heatmap']),
     }
 
     METHOD_COLORS = {
         'GradCAM': '#f0a832',
         'LIME':    '#4d9ef5',
-        'SHAP':    '#f06060',
+        #'SHAP':    '#f06060',
     }
 
     faith_compare = {}
@@ -367,7 +367,7 @@ def main():
     ax    = axes[2]
     names = list(methods.keys())
     # Approximate times based on your runs
-    times = [0.05, float(lime_results[0]['computation_time']), float(shap_results[0]['computation_time'])]
+    times = [0.05, float(lime_results[0]['computation_time'])]
     bars  = ax.bar(names, times, color=[METHOD_COLORS[n] for n in names], alpha=0.85, width=0.5)
     ax.set_title('Computation Time')
     ax.set_ylabel('Seconds (log)')
@@ -393,7 +393,7 @@ def main():
     print("="*60)
     print(f"{'Method':<12} {'Faith.AUC':>10} {'Drop@50%':>10} {'SSIM':>8} {'Spearman':>10}")
     print("-" * 55)
-    for name in ['GradCAM', 'LIME', 'SHAP']:
+    for name in ['GradCAM', 'LIME']:
         fr = faith_compare[name]
         rb = robust_compare[name]
         print(
@@ -416,7 +416,7 @@ def main():
                 'mean_ssim':         robust_compare[name]['mean_ssim'],
                 'mean_spearman':     robust_compare[name]['mean_spearman'],
             }
-            for name in ['GradCAM', 'LIME', 'SHAP']
+            for name in ['GradCAM', 'LIME']
         }
     }
     with open('outputs/evaluation/final_results.json', 'w') as f:

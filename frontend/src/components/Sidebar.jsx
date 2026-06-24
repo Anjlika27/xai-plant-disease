@@ -40,7 +40,7 @@ export default function Sidebar({ currentPage, onNavigate }) {
           ResNet18 + XAI
         </div>
         <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
-          Grad-CAM · LIME · SHAP
+          Grad-CAM · LIME
         </div>
       </div>
     </nav>

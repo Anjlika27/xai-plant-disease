@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pth
+*.pt
+
+# Virtual environment
+.venv/
+venv/
+
+# Data & large files
+data/
+outputs/
+
+# Node modules
+frontend/node_modules/
+
+# TensorBoard logs
+backend/ml/logs/
+
+# OS
+.DS_Store
+Thumbs.db
